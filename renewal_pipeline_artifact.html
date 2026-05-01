@@ -1,0 +1,267 @@
+
+<h2 class="sr-only">Renewal pipeline and gift card eligible residents for Azalea Ridge, Harmony Apartments, Latitude 30, and Paces. 94 leases expiring in the next 90 days. Gift card deadline calculated dynamically as 7 days from today.</h2>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+.wrap{padding:16px 0;color:var(--color-text-primary,#1a1a1a)}
+.tabs{display:flex;border-bottom:1px solid var(--color-border-tertiary,#e5e7eb);margin-bottom:20px}
+.tab{padding:8px 18px;font-size:13px;font-weight:500;cursor:pointer;border:none;background:none;color:var(--color-text-secondary,#6b7280);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab.on{color:var(--color-text-primary,#1a1a1a);border-bottom-color:var(--color-text-primary,#1a1a1a)}
+.pane{display:none}.pane.on{display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:20px}
+.kpi{background:var(--color-background-secondary,#f9fafb);border-radius:8px;padding:11px 13px}
+.kpi-l{font-size:11px;color:var(--color-text-secondary,#6b7280);margin-bottom:3px}
+.kpi-v{font-size:19px;font-weight:600}
+.sec-lbl{font-size:11px;font-weight:600;color:var(--color-text-secondary,#6b7280);letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+select{font-size:12px;padding:4px 8px;border-radius:6px;border:1px solid #d1d5db;background:var(--color-background-primary,#fff);color:var(--color-text-primary,#1a1a1a);cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+th{text-align:left;font-size:11px;font-weight:600;color:var(--color-text-secondary,#6b7280);padding:7px 10px;border-bottom:1px solid #e5e7eb;background:var(--color-background-secondary,#f9fafb);white-space:nowrap}
+td{padding:7px 10px;border-bottom:1px solid #f3f4f6;vertical-align:middle;color:var(--color-text-primary,#1a1a1a)}
+.ghdr td{background:#f3f4f6;font-weight:600;font-size:12px;color:#374151;padding:6px 10px;border-bottom:1px solid #e5e7eb}
+.past td,.today td{background:#fef2f2}
+.gift-row td{background:#fffbeb;color:#78350f}
+.tr-total td{background:#f3f4f6;font-weight:600}
+.badge{display:inline-block;font-size:11px;padding:2px 7px;border-radius:4px;font-weight:600;white-space:nowrap}
+.b-red{background:#fee2e2;color:#7f1d1d}
+.b-amber{background:#fef3c7;color:#78350f}
+.b-gray{background:#f3f4f6;color:#374151}
+.b-blue{background:#dbeafe;color:#1e40af}
+.gift-banner{background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:13px;color:#78350f;line-height:1.5}
+.mt{margin-top:20px}
+</style>
+
+<div class="wrap">
+<div class="tabs">
+  <button class="tab on" onclick="showTab('pipeline',this)">Renewal pipeline</button>
+  <button class="tab" onclick="showTab('giftcard',this)">Gift card eligible</button>
+</div>
+
+<div class="pane on" id="pane-pipeline">
+  <div class="kpis">
+    <div class="kpi"><div class="kpi-l">Open leases (90d)</div><div class="kpi-v">94</div></div>
+    <div class="kpi"><div class="kpi-l">Expiring May</div><div class="kpi-v" style="color:#854f0b">13</div></div>
+    <div class="kpi"><div class="kpi-l">Expiring June</div><div class="kpi-v" style="color:#854f0b">30</div></div>
+    <div class="kpi"><div class="kpi-l">Expiring July</div><div class="kpi-v">51</div></div>
+  </div>
+
+  <div class="sec-lbl" style="margin-bottom:8px">Open leases by property by month</div>
+  <table style="margin-bottom:20px">
+    <thead><tr><th>Property</th><th style="width:90px">May 2026</th><th style="width:90px">June 2026</th><th style="width:90px">July 2026</th><th style="width:80px">Total</th></tr></thead>
+    <tbody>
+      <tr><td>Azalea Ridge</td><td>2</td><td>4</td><td>8</td><td style="font-weight:600">14</td></tr>
+      <tr><td>Harmony Apartments</td><td>9</td><td>13</td><td>13</td><td style="font-weight:600">35</td></tr>
+      <tr><td>Latitude 30</td><td>1</td><td>1</td><td>2</td><td style="font-weight:600">4</td></tr>
+      <tr><td>Paces</td><td>1</td><td>12</td><td>28</td><td style="font-weight:600">41</td></tr>
+      <tr class="tr-total"><td>Total</td><td>13</td><td>30</td><td>51</td><td>94</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sec-lbl mt">
+    <span>All expiring leases — grouped by community</span>
+    <select id="p-filter" onchange="renderPipeline()">
+      <option value="">All properties</option>
+      <option>Azalea Ridge</option>
+      <option>Harmony Apartments</option>
+      <option>Latitude 30</option>
+      <option>Paces</option>
+    </select>
+  </div>
+  <table id="pipeline-table">
+    <thead><tr><th style="width:70px">Unit</th><th>Resident</th><th style="width:88px">Lease end</th><th style="width:82px">Curr rent</th><th style="width:82px">Market</th><th style="width:88px">Days out</th></tr></thead>
+    <tbody id="pipeline-body"></tbody>
+  </table>
+</div>
+
+<div class="pane" id="pane-giftcard">
+  <div class="gift-banner" id="gift-banner"></div>
+  <div class="kpis">
+    <div class="kpi"><div class="kpi-l">Total eligible</div><div class="kpi-v" style="color:#854f0b" id="gc-total">—</div></div>
+    <div class="kpi"><div class="kpi-l">Azalea eligible</div><div class="kpi-v" style="color:#185fa5" id="gc-az">—</div></div>
+    <div class="kpi"><div class="kpi-l">Harmony eligible</div><div class="kpi-v" style="color:#185fa5" id="gc-ha">—</div></div>
+    <div class="kpi"><div class="kpi-l">Latitude eligible</div><div class="kpi-v" style="color:#185fa5" id="gc-la">—</div></div>
+    <div class="kpi"><div class="kpi-l">Paces eligible</div><div class="kpi-v" style="color:#185fa5" id="gc-pa">—</div></div>
+  </div>
+
+  <div class="sec-lbl mt">
+    <span>Gift card eligible residents</span>
+    <select id="g-filter" onchange="renderGift()">
+      <option value="">All properties</option>
+      <option>Azalea Ridge</option>
+      <option>Harmony Apartments</option>
+      <option>Latitude 30</option>
+      <option>Paces</option>
+    </select>
+  </div>
+  <table id="gift-table">
+    <thead><tr><th style="width:70px">Unit</th><th>Resident</th><th style="width:88px">Lease end</th><th style="width:82px">Curr rent</th><th style="width:88px">Days out</th></tr></thead>
+    <tbody id="gift-body"></tbody>
+  </table>
+</div>
+</div>
+
+<script>
+const DATA=[
+  {p:"Azalea Ridge",u:"4-4211",n:"Jaliyah Reed",e:"05/15/26",c:"$1,270",m:"$1,355",d:15},
+  {p:"Azalea Ridge",u:"3-3211",n:"Patricia Lee",e:"05/18/26",c:"$1,270",m:"$1,355",d:18},
+  {p:"Azalea Ridge",u:"5-5312",n:"Danndra Bryant",e:"06/02/26",c:"$1,335",m:"$1,315",d:33},
+  {p:"Azalea Ridge",u:"5-5303",n:"Alexus Bowen",e:"06/02/26",c:"$1,305",m:"$1,275",d:33},
+  {p:"Azalea Ridge",u:"2-2123",n:"Andreisha McClain",e:"06/11/26",c:"$1,315",m:"$1,315",d:42},
+  {p:"Azalea Ridge",u:"1-1313",n:"Amerie Tarver",e:"06/29/26",c:"$1,355",m:"$1,355",d:60},
+  {p:"Azalea Ridge",u:"2-2212",n:"Joseph Bardales",e:"07/08/26",c:"$1,385",m:"$1,355",d:69},
+  {p:"Azalea Ridge",u:"6-6322",n:"Alleria Hutchinson",e:"07/10/26",c:"$1,325",m:"$1,315",d:71},
+  {p:"Azalea Ridge",u:"6-6324",n:"Breanna Harris",e:"07/16/26",c:"$1,250",m:"$1,315",d:77},
+  {p:"Azalea Ridge",u:"3-3122",n:"Hunter Story",e:"07/18/26",c:"$1,350",m:"$1,315",d:79},
+  {p:"Azalea Ridge",u:"5-5123",n:"Ensaf Taha",e:"07/19/26",c:"$1,330",m:"$1,315",d:80},
+  {p:"Azalea Ridge",u:"5-5313",n:"John Sparhawk",e:"07/21/26",c:"$1,325",m:"$1,315",d:82},
+  {p:"Azalea Ridge",u:"6-6223",n:"Duane Cannady",e:"07/28/26",c:"$1,350",m:"$1,315",d:89},
+  {p:"Azalea Ridge",u:"1-1114",n:"Sharice Wade",e:"07/29/26",c:"—",m:"$1,355",d:90},
+  {p:"Harmony Apartments",u:"9-114",n:"Nadir Dhamani",e:"04/17/26",c:"$1,020",m:"$1,040",d:-13,past:true},
+  {p:"Harmony Apartments",u:"THS09",n:"Lakisha Pennington",e:"04/30/26",c:"$1,005",m:"$930",d:0,today:true},
+  {p:"Harmony Apartments",u:"7-77",n:"Dominic Table",e:"05/04/26",c:"$855",m:"$865",d:4},
+  {p:"Harmony Apartments",u:"9-104",n:"Danny Slaughter",e:"05/09/26",c:"$875",m:"$920",d:9},
+  {p:"Harmony Apartments",u:"THN05",n:"Kenyarda Green",e:"05/11/26",c:"$1,015",m:"$1,025",d:11},
+  {p:"Harmony Apartments",u:"THS04",n:"Chandra Phifer",e:"05/25/26",c:"$1,211",m:"$1,265",d:25},
+  {p:"Harmony Apartments",u:"THN17",n:"Alexis Mitchell",e:"05/27/26",c:"$1,045",m:"$1,065",d:27},
+  {p:"Harmony Apartments",u:"EFF.1",n:"Stevenson Dorvil",e:"05/29/26",c:"$670",m:"$680",d:29},
+  {p:"Harmony Apartments",u:"THN25",n:"Shabreka Milton",e:"05/30/26",c:"$980",m:"$1,025",d:30},
+  {p:"Harmony Apartments",u:"1-4",n:"James Harris",e:"05/31/26",c:"$725",m:"$915",d:31},
+  {p:"Harmony Apartments",u:"3-46",n:"Ziemethia Jackson",e:"05/31/26",c:"$756",m:"$885",d:31},
+  {p:"Harmony Apartments",u:"1-10",n:"Joseph Herzig",e:"06/01/26",c:"$925",m:"$925",d:32},
+  {p:"Harmony Apartments",u:"6-65",n:"Ronda Briscoe",e:"06/01/26",c:"$1,139",m:"$1,149",d:32},
+  {p:"Harmony Apartments",u:"5-51",n:"DeRamesia Durham",e:"06/01/26",c:"$880",m:"$890",d:32},
+  {p:"Harmony Apartments",u:"7-84",n:"Aliva Nautu",e:"06/04/26",c:"$985",m:"$995",d:35},
+  {p:"Harmony Apartments",u:"9-122",n:"Deatrice Gallops",e:"06/10/26",c:"$934",m:"$1,040",d:41},
+  {p:"Harmony Apartments",u:"6-69",n:"Nabe Moussa",e:"06/11/26",c:"$1,129",m:"$1,149",d:42},
+  {p:"Harmony Apartments",u:"THN15",n:"Rachel Jones",e:"06/17/26",c:"$1,060",m:"$1,060",d:48},
+  {p:"Harmony Apartments",u:"2-26",n:"Christine Davis",e:"06/24/26",c:"$872",m:"$925",d:55},
+  {p:"Harmony Apartments",u:"2-31",n:"Robert Griggs",e:"06/28/26",c:"$744",m:"$865",d:59},
+  {p:"Harmony Apartments",u:"1-7",n:"Jasmine Williams",e:"06/30/26",c:"$741",m:"$925",d:61},
+  {p:"Harmony Apartments",u:"5-57",n:"Hortensia Williams",e:"06/30/26",c:"$815",m:"$920",d:61},
+  {p:"Harmony Apartments",u:"THN11",n:"Franklin Taylor",e:"06/30/26",c:"$960",m:"$1,025",d:61},
+  {p:"Harmony Apartments",u:"THN27",n:"Donald & Samantra Morgan",e:"06/30/26",c:"$977",m:"$1,025",d:61},
+  {p:"Harmony Apartments",u:"6-66",n:"Siddharth Shah",e:"07/06/26",c:"$1,149",m:"$1,149",d:67},
+  {p:"Harmony Apartments",u:"8-95",n:"Angela Clark",e:"07/06/26",c:"$920",m:"$920",d:67},
+  {p:"Harmony Apartments",u:"9-106",n:"Gary Finley",e:"07/14/26",c:"$920",m:"$930",d:75},
+  {p:"Harmony Apartments",u:"6-68",n:"Ahmiayih Wright",e:"07/17/26",c:"$1,149",m:"$1,149",d:78},
+  {p:"Harmony Apartments",u:"EFF.2",n:"David Gilpin",e:"07/17/26",c:"$690",m:"$690",d:78},
+  {p:"Harmony Apartments",u:"7-81",n:"Mitchell Kimbrough",e:"07/17/26",c:"$995",m:"$995",d:78},
+  {p:"Harmony Apartments",u:"1-6",n:"Jamil Harden",e:"07/20/26",c:"$915",m:"$925",d:81},
+  {p:"Harmony Apartments",u:"4-1",n:"Luther LeBlanc",e:"07/21/26",c:"$900",m:"$900",d:82},
+  {p:"Harmony Apartments",u:"6-63",n:"Andrew Sarff",e:"07/21/26",c:"$1,149",m:"$1,149",d:82},
+  {p:"Harmony Apartments",u:"2-17",n:"Deauntre Stringer",e:"07/24/26",c:"$800",m:"$765",d:85},
+  {p:"Harmony Apartments",u:"THS10",n:"Erik Steward",e:"07/25/26",c:"$1,045",m:"$1,065",d:86},
+  {p:"Harmony Apartments",u:"9-125",n:"Boris Nicolas-Paul",e:"07/25/26",c:"$1,030",m:"$1,040",d:86},
+  {p:"Harmony Apartments",u:"THS15",n:"Marcus Miller",e:"07/27/26",c:"$1,025",m:"$1,025",d:88},
+  {p:"Latitude 30",u:"E091",n:"Jaliyah White",e:"05/31/26",c:"$1,045",m:"$1,170",d:31},
+  {p:"Latitude 30",u:"E100",n:"Alejandro Villegas",e:"06/01/26",c:"$1,095",m:"$1,170",d:32},
+  {p:"Latitude 30",u:"D048",n:"Randy Frejoles III",e:"07/10/26",c:"$1,270",m:"$1,270",d:71},
+  {p:"Latitude 30",u:"C036",n:"Jeffery Wood",e:"07/14/26",c:"$1,270",m:"$1,425",d:75},
+  {p:"Paces",u:"215",n:"Meaghan Howard",e:"05/11/26",c:"$1,365",m:"$1,430",d:11},
+  {p:"Paces",u:"611",n:"Sanghun Lee",e:"06/02/26",c:"$1,510",m:"$1,535",d:33},
+  {p:"Paces",u:"122",n:"Richard Sprague",e:"06/05/26",c:"$1,349",m:"$1,400",d:36},
+  {p:"Paces",u:"1231",n:"Chase Callahan",e:"06/11/26",c:"$1,355",m:"$1,425",d:42},
+  {p:"Paces",u:"1011",n:"Christine Lanier",e:"06/12/26",c:"$1,344",m:"$1,430",d:43},
+  {p:"Paces",u:"1234",n:"Reas Pepper",e:"06/12/26",c:"$1,420",m:"$1,475",d:43},
+  {p:"Paces",u:"725",n:"Breanna Barris",e:"06/20/26",c:"$1,335",m:"$1,400",d:51},
+  {p:"Paces",u:"1224",n:"Madeline Lazenby",e:"06/23/26",c:"$1,420",m:"$1,475",d:54},
+  {p:"Paces",u:"1211",n:"KaNecesa Brown",e:"06/29/26",c:"$1,385",m:"$1,455",d:60},
+  {p:"Paces",u:"1034",n:"Mason Bunn",e:"06/30/26",c:"$1,275",m:"$1,275",d:61},
+  {p:"Paces",u:"126",n:"Damione Miller",e:"06/30/26",c:"$1,335",m:"$1,400",d:61},
+  {p:"Paces",u:"1123",n:"Norah Alsubaie",e:"06/30/26",c:"$1,420",m:"$1,475",d:61},
+  {p:"Paces",u:"425",n:"Peter Rauterkus",e:"06/30/26",c:"$1,335",m:"$1,400",d:61},
+  {p:"Paces",u:"914",n:"Isaac Crawford",e:"07/01/26",c:"$1,370",m:"$1,305",d:62},
+  {p:"Paces",u:"712",n:"Ethan Hill",e:"07/06/26",c:"$1,325",m:"$1,430",d:67},
+  {p:"Paces",u:"115",n:"Albian Jenne",e:"07/06/26",c:"$1,400",m:"$1,430",d:67},
+  {p:"Paces",u:"514",n:"Erin Burton",e:"07/07/26",c:"$1,305",m:"$1,305",d:68},
+  {p:"Paces",u:"1125",n:"Macala Blake",e:"07/07/26",c:"$1,450",m:"$1,550",d:68},
+  {p:"Paces",u:"821",n:"Anna Higgins",e:"07/09/26",c:"$1,335",m:"$1,400",d:70},
+  {p:"Paces",u:"332",n:"Tyra Platt",e:"07/09/26",c:"$1,385",m:"$1,385",d:70},
+  {p:"Paces",u:"932",n:"Erich Schroeder",e:"07/09/26",c:"$1,335",m:"$1,400",d:70},
+  {p:"Paces",u:"423",n:"Di Qing",e:"07/10/26",c:"$1,275",m:"$1,275",d:71},
+  {p:"Paces",u:"123",n:"Elizabeth Callaway",e:"07/10/26",c:"$1,275",m:"$1,275",d:71},
+  {p:"Paces",u:"134",n:"Maxwell Shaw",e:"07/12/26",c:"$1,275",m:"$1,275",d:73},
+  {p:"Paces",u:"915",n:"Jim Lauters",e:"07/13/26",c:"$1,365",m:"$1,430",d:74},
+  {p:"Paces",u:"1016",n:"Sheila Kelley",e:"07/14/26",c:"$1,365",m:"$1,430",d:75},
+  {p:"Paces",u:"935",n:"Taylor Reynolds",e:"07/14/26",c:"$1,335",m:"$1,400",d:75},
+  {p:"Paces",u:"436",n:"Olivia Kim",e:"07/15/26",c:"$1,335",m:"$1,400",d:76},
+  {p:"Paces",u:"421",n:"Jaela Tyler",e:"07/16/26",c:"$1,375",m:"$1,400",d:77},
+  {p:"Paces",u:"124",n:"Brooke Jones",e:"07/16/26",c:"$1,275",m:"$1,275",d:77},
+  {p:"Paces",u:"133",n:"Peter Ray",e:"07/16/26",c:"$1,275",m:"$1,275",d:77},
+  {p:"Paces",u:"435",n:"Peng Shao",e:"07/19/26",c:"$1,300",m:"$1,400",d:80},
+  {p:"Paces",u:"1026",n:"Amanda Murph",e:"07/19/26",c:"$1,395",m:"$1,400",d:80},
+  {p:"Paces",u:"1223",n:"Rebecca Spencer",e:"07/20/26",c:"$1,420",m:"$1,475",d:81},
+  {p:"Paces",u:"1225",n:"Sung kyu Park",e:"07/20/26",c:"$1,475",m:"$1,550",d:81},
+  {p:"Paces",u:"826",n:"LaCrisa Ray",e:"07/24/26",c:"$1,335",m:"$1,400",d:85},
+  {p:"Paces",u:"534",n:"John Beimler",e:"07/24/26",c:"$1,275",m:"$1,275",d:85},
+  {p:"Paces",u:"1614",n:"Cross Wilkinson",e:"07/24/26",c:"$1,450",m:"$1,505",d:85},
+  {p:"Paces",u:"925",n:"Briana Furlong",e:"07/24/26",c:"$1,375",m:"$1,400",d:85},
+  {p:"Paces",u:"624",n:"Jordan Reckmack",e:"07/27/26",c:"$1,275",m:"$1,275",d:88},
+  {p:"Paces",u:"1031",n:"Sarah Bland",e:"07/28/26",c:"$1,335",m:"$1,400",d:89},
+];
+
+const PROPS=["Azalea Ridge","Harmony Apartments","Latitude 30","Paces"];
+
+function badge(r){
+  if(r.past) return '<span class="badge b-red">Past due</span>';
+  if(r.today) return '<span class="badge b-red">Today</span>';
+  if(r.d<=14) return '<span class="badge b-amber">'+r.d+' days</span>';
+  if(r.d<=30) return '<span class="badge b-amber">'+r.d+' days</span>';
+  return '<span class="badge b-gray">'+r.d+' days</span>';
+}
+
+function groupRows(rows, cols, gift){
+  const groups={};
+  rows.forEach(r=>{if(!groups[r.p])groups[r.p]=[];groups[r.p].push(r);});
+  let html='';
+  PROPS.filter(p=>groups[p]).forEach(p=>{
+    const label = gift ? p+' — '+groups[p].length+' eligible' : p;
+    html+=`<tr class="ghdr"><td colspan="${cols}">${label}</td></tr>`;
+    groups[p].forEach(r=>{
+      const cls = r.past?'past':r.today?'today':gift?'gift-row':'';
+      if(gift){
+        html+=`<tr class="${cls}"><td>${r.u}</td><td>${r.n}</td><td>${r.e}</td><td>${r.c}</td><td>${badge(r)}</td></tr>`;
+      } else {
+        html+=`<tr class="${cls}"><td>${r.u}</td><td>${r.n}</td><td>${r.e}</td><td>${r.c}</td><td>${r.m}</td><td>${badge(r)}</td></tr>`;
+      }
+    });
+  });
+  return html;
+}
+
+function renderPipeline(){
+  const f=document.getElementById('p-filter').value;
+  const rows = f ? DATA.filter(r=>r.p===f) : DATA;
+  document.getElementById('pipeline-body').innerHTML = groupRows(rows,6,false);
+}
+
+function renderGift(){
+  const f=document.getElementById('g-filter').value;
+  const gift = DATA.filter(r=>r.d>=30&&!r.past&&!r.today);
+  const rows = f ? gift.filter(r=>r.p===f) : gift;
+  document.getElementById('gift-body').innerHTML = groupRows(rows,5,true);
+}
+
+function showTab(id, btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));
+  document.getElementById('pane-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+
+(function(){
+  const today=new Date();
+  const dl=new Date(today);dl.setDate(today.getDate()+7);
+  const dlStr=dl.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const b=document.getElementById('gift-banner');
+  if(b) b.innerHTML='<strong>$25 gift card promotion:</strong> Any resident who renews more than 30 days before their lease end AND signs within the next 7 days (by <strong>'+dlStr+'</strong>) qualifies. Contact all residents below immediately.';
+  const gift=DATA.filter(r=>r.d>=30&&!r.past&&!r.today);
+  const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
+  set('gc-total',gift.length);
+  set('gc-az',gift.filter(r=>r.p==="Azalea Ridge").length);
+  set('gc-ha',gift.filter(r=>r.p==="Harmony Apartments").length);
+  set('gc-la',gift.filter(r=>r.p==="Latitude 30").length);
+  set('gc-pa',gift.filter(r=>r.p==="Paces").length);
+  renderPipeline();
+  renderGift();
+})();
+</script>
